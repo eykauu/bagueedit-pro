@@ -414,7 +414,7 @@ const EMAILJS = {publicKey:"", serviceId:"", templateId:""};
 const EMAIL_SUGGESTIONS = ["maxime", "degraeve59"].join(".") + "@" + ["gmail", "com"].join(".");
 /* ================= Règles de repérage (V4 + V9 condensées) ================= */
 const REGLES = `
-Tu es un expert SNCF du repérage des fils par bagues « Sterlings ». On te donne l'image d'un schéma électrique (ou d'une zone de schéma). Tu dois générer la liste des Sterlings à poser.
+Tu es un expert en signalisation ferroviaire du repérage des fils par bagues « Sterlings ». On te donne l'image d'un schéma électrique (ou d'une zone de schéma). Tu dois générer la liste des Sterlings à poser.
 
 DÉFINITION : un Sterling est une bague posée à CHAQUE extrémité d'un fil/conducteur (2 par fil : côté tenant + côté aboutissant).
 - Face AVANT = point de connexion LOCAL (là où l'on se trouve physiquement).
@@ -2646,7 +2646,7 @@ function chargerDemo(){
 
 /* ================= Moteur de règles local (code hérité V1/V2 porté en JS) =================
    Portage de core/rules.py (Projet Sterling v1 : GenerateurSterlings,
-   FormateursConnexion, ValidateurSterlings) et de regles_sncf.py
+   FormateursConnexion, ValidateurSterlings) et de l'ancien moteur de règles (v2)
    (projet sterling v2 : MoteurReglesV11, nettoyer_reglette).
    En cas de divergence avec les Règles V10 / DTS 16a déjà intégrées au
    prompt Gemini, ce sont V10/DTS qui priment (ex. : le « Cb » est la

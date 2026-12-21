@@ -1,7 +1,7 @@
 # BagueEdit Pro — mode d'emploi
 
 Logiciel en un seul fichier (`index.html`) pour générer les bagues de
-repérage (Sterlings) à partir de schémas électriques SNCF, puis exporter le
+repérage (Sterlings) à partir de schémas électriques de signalisation ferroviaire, puis exporter le
 fichier Excel au format du modèle `Sterlings.xlsx` (imprimante Sterling
 M1 Pro 5) ou imprimer directement.
 
