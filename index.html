@@ -295,6 +295,10 @@
     body[data-onglet="assistant"] .note{display:none}
     body[data-onglet="assistant"] #panneau-chat{border-top:none}
     body[data-onglet="assistant"] #chat-messages{max-height:none;height:calc(100dvh - 440px);min-height:220px}
+    /* Clé API + modèle : uniquement dans l'onglet Assistant (demande
+       de Maxime) — masqués en Schéma et Tableau pour gagner la place,
+       sans trou ni décalage (display:none, l'en-tête se resserre). */
+    body:not([data-onglet="assistant"]) header .droite{display:none}
 
     /* ----- Modales pleine largeur défilantes ----- */
     .modale-fond{padding:8px;align-items:flex-end}
@@ -3237,7 +3241,10 @@ dessinerTableau();
     boutons.forEach(function(b){ b.classList.toggle("actif", b.getAttribute("data-onglet") === nom); });
     if(defiler && mq.matches){
       var main = document.querySelector("main");
-      window.scrollTo(0, Math.max(0, main.offsetTop - 118));
+      /* Assistant : remonter en haut pour montrer la clé API / le modèle
+         (visibles uniquement dans cet onglet). Autres onglets : cadrer
+         le panneau juste sous les barres fixes. */
+      window.scrollTo(0, nom === "assistant" ? 0 : Math.max(0, main.offsetTop - 118));
     }
   }
   boutons.forEach(function(b){
@@ -3257,6 +3264,31 @@ dessinerTableau();
     if(mq.matches && n > avant && document.body.getAttribute("data-onglet") === "schema") choisir("tableau", true);
     avant = n;
   }).observe(document.getElementById("corps-tableau"), {childList:true});
+  /* Garde-fou smartphone : analyse ou message assistant sans clé API.
+     La clé n'est visible que dans l'onglet Assistant : on bascule dessus
+     et on guide l'utilisateur au lieu de laisser partir un appel voué
+     à l'échec. Sur PC, mq.matches est faux : aucun effet. */
+  function cleManquanteMobile(){
+    return mq.matches && !document.getElementById("cle-api").value.trim();
+  }
+  function guiderVersCle(e){
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    choisir("assistant", true);
+    var texte = "Aucune clé API Gemini : collez votre clé dans le champ « Clé API Gemini » ci-dessus, dans cet onglet Assistant (gratuite sur aistudio.google.com/apikey), puis relancez.";
+    if(typeof statut === "function") statut(texte);
+    if(typeof ajouterMessage === "function") ajouterMessage("erreur", texte);
+    var champ = document.getElementById("cle-api");
+    try{ champ.focus({preventScroll:true}); }catch(err){ champ.focus(); }
+  }
+  document.getElementById("btn-analyser").addEventListener("click", function(e){
+    if(cleManquanteMobile()) guiderVersCle(e);
+  }, true);
+  document.getElementById("btn-envoyer").addEventListener("click", function(e){
+    if(cleManquanteMobile()) guiderVersCle(e);
+  }, true);
+  document.getElementById("chat-texte").addEventListener("keydown", function(e){
+    if(e.key === "Enter" && cleManquanteMobile()) guiderVersCle(e);
+  }, true);
   majCompteur();
 })();
 </script>

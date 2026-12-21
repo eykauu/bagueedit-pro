@@ -28,7 +28,9 @@ l'affichage PC : navigation par onglets **Schéma / Tableau / Assistant**
 en cartes modifiables au doigt, champs en 16 px (pas de zoom automatique
 du navigateur). Sur le schéma : un doigt pour tracer la zone ou déplacer,
 deux doigts pour zoomer. Après une analyse, l'onglet **Tableau**
-s'affiche automatiquement avec le résultat.
+s'affiche automatiquement avec le résultat. La clé API et le choix du
+modèle ne s'affichent que dans l'onglet **Assistant**, pour laisser
+toute la place au schéma et au tableau.
 
 ## Obtenir une clé API Gemini
 
