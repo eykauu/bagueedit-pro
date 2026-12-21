@@ -155,6 +155,177 @@
     #zone-impression col.c3{width:15.55ch} #zone-impression col.c4{width:16.55ch}
   }
   #btn-imprimer{font-weight:600}
+
+  /* ============================================================
+     AFFICHAGE SMARTPHONE — refonte complète (21/12/2026)
+     Tout ce bloc est dans @media (max-width:860px) : au-delà,
+     l'affichage PC est strictement inchangé. Aucune règle
+     desktop ci-dessus n'est modifiée. Seul ajout hors CSS :
+     les onglets smartphone (masqués sur PC) et leur petit script,
+     sans aucun effet visuel au-delà de 860px.
+     Seuil 860px : couvre les téléphones portrait (~360-430px)
+     et paysage ; au-delà (tablette/PC) la mise en page PC,
+     déjà pensée en deux colonnes, reste la plus lisible.
+     Principes repris du travail mobile sur Mon Espace Pro :
+     champs 16px (pas de zoom Safari), safe-area iPhone,
+     barres façon appli, cibles tactiles >= 44px, tableau
+     en cartes, aucun débordement horizontal.
+     ============================================================ */
+  @media (max-width:860px){
+    html,body{overflow-x:hidden;max-width:100vw}
+    body{height:auto;min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
+    button{min-height:44px}
+    input,select,textarea{font-size:16px !important}
+
+    /* ----- Barre de menus fixe en haut, alignée pleine largeur ----- */
+    header{display:flex;flex-direction:column;align-items:stretch;gap:8px;
+      padding:calc(122px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left))}
+    nav.menus{position:fixed;top:0;left:0;right:0;z-index:60;flex-wrap:nowrap;gap:2px;
+      padding:calc(4px + env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) 4px max(6px,env(safe-area-inset-left));
+      background:linear-gradient(180deg,#1a67ad,var(--bleu-fonce));
+      box-shadow:0 2px 10px rgba(10,35,60,.35)}
+    .menu{flex:1 1 auto}
+    .menu>button{width:100%;padding:6px 4px;font-size:12.5px;min-height:44px;white-space:nowrap}
+    /* Libellé court sur mobile (le nom complet reste dans le titre du bouton) */
+    #btn-suggestion{margin-left:2px;font-size:0;padding:6px 9px;min-height:44px;white-space:nowrap;flex-shrink:0}
+    #btn-suggestion::after{content:"Suggestion";font-size:12.5px;font-weight:600}
+    /* Menus déroulants pleine largeur, sous la barre fixe */
+    .menu-liste{position:fixed;left:8px;right:8px;top:calc(122px + env(safe-area-inset-top));
+      min-width:0;width:auto;max-height:calc(100dvh - 140px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+    .menu-liste button{min-height:48px;font-size:15px;padding:10px 12px}
+    .menu-liste .raccourci{display:none}
+    .menu-liste .entete-menu{font-size:12px;padding:8px 12px 4px}
+
+    /* ----- Titre + clé API / modèle, alignés sur la largeur ----- */
+    header .marque{margin:0}
+    header h1{font-size:18px}
+    header .droite{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;width:100%}
+    header .droite label{font-size:13px;white-space:nowrap}
+    header .droite input,header .droite select{width:100%;min-width:0;min-height:44px;padding:8px 10px}
+
+    /* ----- Une colonne : schéma, puis tableau, puis assistant ----- */
+    main{display:flex;flex-direction:column;flex:none;min-height:0}
+    section{min-width:0}
+    #panneau-schema{border-right:none;border-bottom:1px solid var(--bord)}
+    #panneau-schema:fullscreen #zone-vue{height:auto;flex:1}
+
+    /* Barre du panneau schéma */
+    .barre{flex-wrap:wrap;overflow:visible;padding:8px 10px;gap:8px}
+    .barre .titre{font-size:15px}
+    #panneau-schema .barre>span:not(.titre):not(.badge){display:none}
+    #panneau-schema .barre .titre{flex:1}
+    #btn-importer{order:2;flex:1;min-height:48px;padding:8px 16px;font-size:14px;font-weight:600}
+    #btn-prec{order:3} #btn-suiv{order:5}
+    #btn-prec,#btn-suiv{width:48px;min-height:48px;font-size:16px;padding:0}
+    #compteur-schemas{order:4;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-size:12px;padding:5px 9px}
+    #btn-plein-ecran{order:1;min-height:48px;padding:8px 12px;font-size:13.5px}
+    .modes{order:6;flex:1 1 100%;border-radius:10px}
+    .modes button{flex:1;min-height:48px;padding:8px 4px;font-size:14px;white-space:nowrap}
+
+    /* Zone schéma : hauteur utile, gestes tactiles inchangés
+       (1 doigt déplacer / tracer, 2 doigts zoomer, via pointer events) */
+    #zone-vue{flex:none;height:50dvh;min-height:300px}
+    #vide{inset:10px;padding:16px}
+    #vide b{font-size:16px}
+    #vide span{font-size:13px}
+    .barre-bas{flex-wrap:wrap;padding:8px 10px;gap:8px}
+    #btn-analyser{order:10;flex:1 1 100%;min-height:54px;font-size:16px;border-radius:10px}
+    #btn-zoom-moins,#btn-zoom-plus{width:48px;min-height:48px;font-size:18px;padding:0;flex-shrink:0}
+    #curseur-zoom{flex:1;min-width:0;height:44px}
+    #pourcent{width:42px;font-size:13px}
+    #btn-ajuster{min-height:48px;padding:8px 12px;font-size:13.5px;flex-shrink:0}
+    .barre-bas>span[style]{display:none}
+
+    /* ----- Tableau des Sterlings en cartes éditables ----- */
+    #panneau-droit .barre .titre{font-size:15px;flex:1}
+    #compteur-bagues{font-size:12px;padding:5px 9px}
+    #panneau-droit .barre>span[style]{display:none}
+    #panneau-droit .barre label{font-size:13px !important}
+    #nom-poste{flex:1;min-width:0;width:auto;min-height:48px;padding:8px 10px}
+    #btn-ajouter-ligne,#btn-tout-effacer{flex:1;min-height:48px;font-size:14px}
+    #btn-imprimer{order:9;flex:1;min-height:54px;font-size:15px;border-radius:10px}
+    #btn-valider{order:10;flex:1;min-height:54px;font-size:15px;border-radius:10px;padding:8px 6px}
+    #zone-tableau{flex:none;overflow:visible;min-height:0;padding:10px;background:var(--gris)}
+    #zone-tableau table,#zone-tableau tbody{display:block;width:100%}
+    #zone-tableau thead{display:none}
+    #corps-tableau tr{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;
+      background:#fff;border:1px solid var(--bord);border-radius:12px;
+      padding:10px 10px 12px;margin-bottom:10px;box-shadow:0 1px 4px rgba(10,35,60,.08)}
+    #corps-tableau tr.anomalie{background:#fdecea;border-color:#e8a49e}
+    #corps-tableau td{display:block;border:none;padding:0;min-width:0}
+    #corps-tableau td.num{grid-column:1/-1;text-align:left;font-size:12.5px;font-weight:700;color:var(--bleu-fonce);padding:0 44px 0 2px}
+    #corps-tableau td.num::before{content:"Ligne "}
+    #corps-tableau td:nth-child(2)::before{content:"Avant tenant"}
+    #corps-tableau td:nth-child(3)::before{content:"Arrière tenant"}
+    #corps-tableau td:nth-child(4)::before{content:"Avant aboutissant"}
+    #corps-tableau td:nth-child(5)::before{content:"Arrière aboutissant"}
+    #corps-tableau td:nth-child(n+2):nth-child(-n+5)::before{display:block;font-size:11.5px;font-weight:600;color:#7c8a99;margin:0 0 3px 2px}
+    #corps-tableau td input{width:100%;min-height:48px;padding:10px;border:1px solid #c3d7ea;border-radius:8px;background:#f4f9ff}
+    #corps-tableau tr.anomalie td input{background:#fff;border-color:#e8a49e}
+    #corps-tableau td.suppr{position:absolute;top:4px;right:4px;width:44px}
+    #corps-tableau td.suppr button{width:44px;min-height:44px;font-size:17px;padding:0}
+    #tableau-vide{padding:26px 16px;font-size:14px;line-height:1.5}
+    .note{font-size:12.5px;padding:8px 12px;line-height:1.45}
+
+    /* ----- Assistant ----- */
+    #panneau-chat{height:auto;min-height:0}
+    #chat-titre{font-size:14.5px;padding:10px 12px;flex-wrap:wrap}
+    #chat-messages{flex:none;max-height:45dvh;padding:6px 12px;-webkit-overflow-scrolling:touch}
+    .msg{max-width:94%;font-size:14.5px;padding:10px 13px}
+    #chat-saisie{background:#fff;padding:8px 10px}
+    #chat-texte{min-width:0;min-height:48px;padding:10px 12px}
+    #btn-envoyer{min-height:48px;padding:8px 18px;font-size:14.5px;flex-shrink:0}
+
+    /* ----- Pied de page normal, en bas du défilement (rien de fixe en bas) ----- */
+    footer{padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));font-size:12.5px}
+    footer .badge{display:none}
+
+    /* ----- Onglets mobile : un seul panneau à la fois, aucune superposition ----- */
+    #onglets-mobile{display:flex !important;position:fixed;left:0;right:0;z-index:59;
+      top:calc(52px + env(safe-area-inset-top));gap:6px;padding:8px;
+      background:#fff;border-bottom:1px solid var(--bord);box-shadow:0 2px 8px rgba(10,35,60,.12)}
+    #onglets-mobile button{flex:1;min-height:48px;font-size:15px;font-weight:600;border-radius:10px;background:#f4f7fa}
+    #onglets-mobile button.actif{background:var(--bleu);color:#fff;border-color:var(--bleu-fonce)}
+    body[data-onglet="schema"] #panneau-droit{display:none}
+    body[data-onglet="tableau"] #panneau-schema{display:none}
+    body[data-onglet="tableau"] #panneau-chat{display:none}
+    body[data-onglet="assistant"] #panneau-schema{display:none}
+    body[data-onglet="assistant"] #panneau-droit .barre{display:none}
+    body[data-onglet="assistant"] #zone-tableau{display:none}
+    body[data-onglet="assistant"] .note{display:none}
+    body[data-onglet="assistant"] #panneau-chat{border-top:none}
+    body[data-onglet="assistant"] #chat-messages{max-height:none;height:calc(100dvh - 440px);min-height:220px}
+
+    /* ----- Modales pleine largeur défilantes ----- */
+    .modale-fond{padding:8px;align-items:flex-end}
+    .modale,.modale.large{max-width:none;width:100%;max-height:calc(100dvh - 16px);overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:14px}
+    .modale-entete{position:sticky;top:0;z-index:2;padding:12px 14px}
+    .modale-entete h2{font-size:16.5px}
+    .modale-entete button{width:44px;min-height:44px;font-size:18px;padding:0;flex-shrink:0}
+    .modale-corps{padding:14px}
+    .modale-corps p{font-size:14px}
+    .modale-corps label{font-size:13.5px}
+    .modale-corps input,.modale-corps select{min-height:48px;padding:10px 12px}
+    .modale-corps textarea{min-height:130px;padding:10px 12px}
+    .modale-corps.defilante{max-height:none;overflow:visible}
+    .modale-corps ul,.modale-corps ol{font-size:14px}
+    .modale-corps td:first-child{white-space:normal;width:120px}
+    .modale-pied{position:sticky;bottom:0;background:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+    .modale-pied button{flex:1;min-height:50px;font-size:15px}
+  }
+
+  @media (max-width:360px){
+    .menu>button{font-size:11.5px;padding:6px 2px}
+    #btn-suggestion{padding:6px 6px}
+    #btn-suggestion::after{font-size:11.5px}
+    .modes button{font-size:13px}
+  }
+
+  /* Paysage téléphone : schéma plus haut, barres resserrées */
+  @media (max-width:860px) and (orientation:landscape){
+    #zone-vue{height:66dvh;min-height:240px}
+    #chat-messages{max-height:55dvh}
+  }
 </style>
 </head>
 <body>
@@ -239,6 +410,13 @@
     </select>
   </div>
 </header>
+<!-- Onglets smartphone uniquement (masqués sur PC, affichés par le bloc CSS mobile) -->
+<nav id="onglets-mobile" style="display:none" aria-label="Navigation smartphone">
+  <button type="button" data-onglet="schema" class="actif">Schéma</button>
+  <button type="button" data-onglet="tableau">Tableau <span id="onglet-compteur"></span></button>
+  <button type="button" data-onglet="assistant">Assistant</button>
+</nav>
+
 
 <main>
   <!-- ======== Schéma ======== -->
@@ -3041,5 +3219,46 @@ definirMode("zone");
 dessinerTableau();
 </script>
 <div id="zone-impression" aria-hidden="true"></div>
+
+<script>
+/* ===== Navigation smartphone par onglets (Schéma / Tableau / Assistant) =====
+   Ne fait rien sur PC : les onglets sont masqués et le CSS mobile ne
+   s'applique qu'à 860px et moins. Un seul panneau visible à la fois,
+   aucune superposition. */
+(function(){
+  var mq = window.matchMedia("(max-width:860px)");
+  var boutons = document.querySelectorAll("#onglets-mobile button");
+  function majCompteur(){
+    var n = document.querySelectorAll("#corps-tableau tr").length;
+    document.getElementById("onglet-compteur").textContent = n ? "(" + n + ")" : "";
+  }
+  function choisir(nom, defiler){
+    document.body.setAttribute("data-onglet", nom);
+    boutons.forEach(function(b){ b.classList.toggle("actif", b.getAttribute("data-onglet") === nom); });
+    if(defiler && mq.matches){
+      var main = document.querySelector("main");
+      window.scrollTo(0, Math.max(0, main.offsetTop - 118));
+    }
+  }
+  boutons.forEach(function(b){
+    b.addEventListener("click", function(){ choisir(b.getAttribute("data-onglet"), true); });
+  });
+  var depart = (location.hash || "").replace("#","");
+  if(mq.matches) choisir(["schema","tableau","assistant"].indexOf(depart) >= 0 ? depart : "schema", false);
+  if(mq.addEventListener) mq.addEventListener("change", function(e){
+    if(e.matches && !document.body.getAttribute("data-onglet")) choisir("schema", false);
+  });
+  /* Après une analyse (lignes ajoutées depuis l'onglet Schéma),
+     basculer sur le Tableau pour montrer le résultat. */
+  var avant = 0;
+  new MutationObserver(function(){
+    var n = document.querySelectorAll("#corps-tableau tr").length;
+    majCompteur();
+    if(mq.matches && n > avant && document.body.getAttribute("data-onglet") === "schema") choisir("tableau", true);
+    avant = n;
+  }).observe(document.getElementById("corps-tableau"), {childList:true});
+  majCompteur();
+})();
+</script>
 </body>
 </html>

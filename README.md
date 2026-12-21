@@ -20,6 +20,16 @@ Dernière mise à jour : 21 décembre 2026.
    du folio traité 2509 se chargent — puis **Valider → Excel** pour vérifier
    le fichier produit.
 
+## Sur smartphone
+
+Le logiciel s'adapte au téléphone (860 px et moins) sans changer
+l'affichage PC : navigation par onglets **Schéma / Tableau / Assistant**
+(un seul panneau à la fois), menus pleine largeur, tableau des Sterlings
+en cartes modifiables au doigt, champs en 16 px (pas de zoom automatique
+du navigateur). Sur le schéma : un doigt pour tracer la zone ou déplacer,
+deux doigts pour zoomer. Après une analyse, l'onglet **Tableau**
+s'affiche automatiquement avec le résultat.
+
 ## Obtenir une clé API Gemini
 
 1. Allez sur https://aistudio.google.com/apikey et connectez-vous avec un
